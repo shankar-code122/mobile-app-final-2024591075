@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_first_app/models/meal.dart';
+import 'package:my_first_app/models/category.dart';
 
 void main() {
   test('collects only non-empty ingredients with measures', () {
@@ -21,5 +22,17 @@ void main() {
     final meal = Meal.fromJson({'idMeal': '1', 'strMeal': 'Pie'});
     expect(meal.category, '');
     expect(meal.ingredients, isEmpty);
+
+  });
+    test('Category.fromJson reads the category fields', () {
+    final category = Category.fromJson({
+      'idCategory': '1',
+      'strCategory': 'Beef',
+      'strCategoryThumb': 'https://x.com/beef.png',
+      'strCategoryDescription': 'Beef is meat.',
+    });
+    expect(category.name, 'Beef');
+    expect(category.thumbnail, 'https://x.com/beef.png');
   });
 }
+  
