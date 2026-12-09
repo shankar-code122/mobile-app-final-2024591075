@@ -1,10 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
 
+
 import 'package:http/http.dart' as http;
-import 'package:recipe_explorer/models/category.dart';
-import 'package:recipe_explorer/models/meal.dart';
-import 'package:recipe_explorer/services/meal_exception.dart';
+import 'package:my_first_app/models/category.dart';
+import 'package:my_first_app/models/meal.dart';
+import 'package:my_first_app/services/meal_exception.dart';
 
 /// Talks to TheMealDB. Docs: https://themealdb.com/documentation
 class MealApi {
