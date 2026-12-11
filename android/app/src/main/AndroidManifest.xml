@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The app needs the internet to load recipes -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
-        android:label="my_first_app"
+        android:label="Recipe Explorer"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
