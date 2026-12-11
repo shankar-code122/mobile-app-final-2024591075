@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:my_first_app/models/category.dart';
 import 'package:my_first_app/services/meal_api.dart';
 import 'package:my_first_app/services/meal_exception.dart';
+import 'package:my_first_app/screens/about_screen.dart';
 import 'package:my_first_app/screens/meal_list_screen.dart';
 import 'package:my_first_app/widgets/error_view.dart';
 
@@ -49,7 +50,21 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Recipe Explorer')),
+      appBar: AppBar(
+        title: const Text('Recipe Explorer'),
+        actions: [
+          // Info button opens the About screen.
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AboutScreen()),
+              );
+            },
+          ),
+        ],
+      ),
       body: _buildBody(),
     );
   }
