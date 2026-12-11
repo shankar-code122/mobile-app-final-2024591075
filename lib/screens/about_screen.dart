@@ -18,7 +18,7 @@ class AboutScreen extends StatelessWidget {
               backgroundImage: AssetImage('assets/profile.jpg'),
             ),
             const SizedBox(height: 16.0),
-            Text('Shankar', style: Theme.of(context).textTheme.headlineSmall),
+            Text('CHAPAGAIN SHANKAR', style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: 8.0),
             const Text('Student ID: 2024591075'),
             const SizedBox(height: 8.0),

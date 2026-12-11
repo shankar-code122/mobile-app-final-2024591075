@@ -4,7 +4,7 @@ A Flutter mobile app that lets you browse recipes from [TheMealDB](https://www.t
 
 ## Student information
 
-- **Name:** Shankar
+- **Name:** CHAPAGAIN SHANKAR
 - **Student ID:** 2024591075
 - **App name:** Recipe Explorer
 - **Flutter version:** Flutter 3.50.2 • channel stable • https://github.com/flutter/flutter.git
