@@ -43,4 +43,10 @@ class Meal {
       youtube: json['strYoutube'] as String? ?? '',
     );
   }
+
+  // Turns the meal back into JSON so we can save it as a favorite.
+  // Only id, name and picture are needed for the favorites list.
+  Map<String, dynamic> toJson() {
+    return {'idMeal': id, 'strMeal': name, 'strMealThumb': thumbnail};
+  }
 }
