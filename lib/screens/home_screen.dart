@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:my_first_app/models/category.dart';
 import 'package:my_first_app/services/meal_api.dart';
 import 'package:my_first_app/services/meal_exception.dart';
+import 'package:my_first_app/screens/meal_list_screen.dart';
+import 'package:my_first_app/widgets/error_view.dart';
 
 /// Home screen: shows all meal categories in a grid.
 class HomeScreen extends StatefulWidget {
@@ -60,22 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     // 2. Error with a Retry button
     if (_errorMessage != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(_errorMessage!, textAlign: TextAlign.center),
-              const SizedBox(height: 16.0),
-              FilledButton(
-                onPressed: _loadCategories,
-                child: const Text('Retry'),
-              ),
-            ],
-          ),
-        ),
-      );
+      return ErrorView(message: _errorMessage!, onRetry: _loadCategories);
     }
 
     // 3. The category grid
@@ -93,7 +80,14 @@ class _HomeScreenState extends State<HomeScreen> {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: () {
-              // Next step: open the meal list for this category.
+              // Open the meal list and send the category name to it.
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      MealListScreen(categoryName: category.name),
+                ),
+              );
             },
             child: Column(
               children: [
