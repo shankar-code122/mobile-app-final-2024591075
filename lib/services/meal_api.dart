@@ -67,7 +67,7 @@ class MealApi {
       throw const MealException('The server is too slow. Please try again.');
     } catch (_) {
       throw const MealException(
-        'No internet connection. Please check your network.',
+        'Kitchen is Offline',
       );
     }
 
